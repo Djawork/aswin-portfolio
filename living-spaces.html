@@ -10,6 +10,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fullscreen-btn {
+      position: relative;
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .fs-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 5, 5, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .fs-lightbox.is-open {
+      display: flex;
+    }
+
+    .fs-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .fs-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 15, 15, 0.8);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -26,41 +82,28 @@
     <section class="work-section" aria-label="Interior categories">
       <div class="section-heading">
         <span>EXPLORE INTERIOR DESIGNS</span>
-       
       </div>
 
       <div class="accordion" id="accordion">
         <!-- Category 1: Living Spaces -->
         <article class="panel active" tabindex="0" role="button" aria-expanded="true" data-panel="0">
-          <div class="panel-image image-interior"></div><div class="panel-shade"></div>
-          <div class="panel-vertical"><span>01</span><span>LIVING SPACES</span></div>
-          <div class="panel-content">
-            <p class="panel-kicker">01 / SPACES</p><h2>Living<br>Spaces</h2>
-            <p>Inviting living areas focused on balanced lighting, fluid circulation, and sophisticated material palettes.</p>
-            <a href="living-spaces.html" class="panel-cta">Explore More <span>↗</span></a>
-          </div>
+          <img src="images/living-spaces.jpg" data-fullsrc="images/living-spaces-full.jpg" alt="Living Spaces" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
         <!-- Category 2: Bedrooms -->
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="1">
-          <div class="panel-image image-interior"></div><div class="panel-shade"></div>
-          <div class="panel-vertical"><span>02</span><span>BEDROOMS </span></div>
-          <div class="panel-content">
-            <p class="panel-kicker">02 / PRIVATE SANCTUARIES</p><h2>Bedrooms</h2>
-            <p>Calming bedroom layouts emphasizing texture, acoustic comfort, custom joinery, and private repose.</p>
-            <a href="bedrooms.html" class="panel-cta">Explore More <span>↗</span></a>
-          </div>
+          <img src="images/bedrooms.jpg" data-fullsrc="images/bedrooms-full.jpg" alt="Bedrooms" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
         <!-- Category 3: Kitchen & Dining -->
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="2">
-          <div class="panel-image image-interior"></div><div class="panel-shade"></div>
-          <div class="panel-vertical"><span>03</span><span>KITCHEN & DINING</span></div>
-          <div class="panel-content">
-            <p class="panel-kicker">03 / CULINARY ZONES</p><h2>Kitchen &<br>Dining</h2>
-            <p>Ergonomic culinary spaces blending functional efficiency with refined finishes and social connectivity.</p>
-            <a href="kitchen-dining.html" class="panel-cta">Explore More <span>↗</span></a>
-          </div>
+          <img src="images/kitchen-dining.jpg" data-fullsrc="images/kitchen-dining-full.jpg" alt="Kitchen & Dining" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
       </div>
       <p class="mobile-hint">Tap a panel to explore. Tap another to switch.</p>
@@ -80,6 +123,41 @@
     <span style="font-size: 15px;">ARCHITECTURAL DRAFTING · 3D DESIGNING</span>
     <a href="#home" style="font-size: 15px;">BACK TO TOP ↑</a>
   </footer>
+
+  <!-- Full-Screen Image Viewer -->
+  <div id="fsLightbox" class="fs-lightbox" aria-hidden="true">
+    <button type="button" id="fsClose" class="fs-close" aria-label="Close full screen">✕</button>
+    <img id="fsImage" src="" alt="" class="fs-image">
+  </div>
+
   <script src="script.js"></script>
-</body>
-</html>
+  <script>
+    const fsLightbox = document.getElementById("fsLightbox");
+    const fsImage = document.getElementById("fsImage");
+    const fsClose = document.getElementById("fsClose");
+
+    document.querySelectorAll(".fullscreen-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const panel = btn.closest(".panel");
+        const img = panel?.querySelector(".panel-image");
+        if (!img) return;
+
+        fsImage.src = img.dataset.fullsrc || img.src;
+        fsImage.alt = img.alt || "Interior design full screen view";
+        fsLightbox.classList.add("is-open");
+        fsLightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeFsLightbox() {
+      fsLightbox.classList.remove("is-open");
+      fsLightbox.setAttribute("aria-hidden", "true");
+      fsImage.src = "";
+    }
+
+    fsClose?.addEventListener("click", closeFsLightbox);
+
+    fsLightbox?.addEventListener("click",
