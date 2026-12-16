@@ -26,28 +26,32 @@
     }
 
     .fullscreen-btn {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  left: auto;
-  top: auto;
-  z-index: 3;
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 6px 8px;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-  cursor: pointer;
-}
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: auto;
+      top: auto;
+      z-index: 3;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px 8px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+    }
 
-.fullscreen-btn:hover {
-  opacity: 0.85;
-}
+    .fullscreen-btn:hover {
+      opacity: 0.85;
+    }
+
+    .accordion-row-two {
+      margin-top: 24px;
+    }
 
     .fs-lightbox {
       display: none;
@@ -90,7 +94,7 @@
   <div class="ambient ambient-two"></div>
   <header class="topbar">
     <span style="font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #fff;">KERALA, INDIA</span>
-    <span class="top-note" style="font-size: 14px; letter-spacing: 2px;">ILIVING SPACE COLLECTION</span>
+    <span class="top-note" style="font-size: 14px; letter-spacing: 2px;">LIVING SPACE COLLECTION</span>
     <a class="contact-link" href="mailto:artistaswin3@gmail.com" style="font-size: 12px; font-weight: 700;">LET'S TALK <span>↗</span></a>
   </header>
 
@@ -102,29 +106,48 @@
         <span>EXPLORE LIVING SPACES</span>
       </div>
 
+      <!-- Row 1: Existing 3 Slides -->
       <div class="accordion" id="accordion">
-        <!-- Category 1:  -->
         <article class="panel active" tabindex="0" role="button" aria-expanded="true" data-panel="0">
-          <img src="drawing 1 01.jpg" data-fullsrc="drawing 1 01.jpg" alt="Living Spaces" class="panel-image">
+          <img src="drawing 1 01.jpg" data-fullsrc="drawing 1 01.jpg" alt="Living Spaces 01" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <!-- Category 2:  -->
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="1">
-          <img src="drawing 1 02.jpg" data-fullsrc="drawing 1 02.jpg" alt="Bedrooms" class="panel-image">
+          <img src="drawing 1 02.jpg" data-fullsrc="drawing 1 02.jpg" alt="Living Spaces 02" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <!-- Category 3: -->
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="2">
-          <img src="drawing 1 03.jpg" data-fullsrc="drawing 1 03.jpg.jpg" alt="Kitchen & Dining" class="panel-image">
+          <img src="drawing 1 03.jpg" data-fullsrc="drawing 1 03.jpg" alt="Living Spaces 03" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <!-- Row 2: Additional 3 Slides Below -->
+      <div class="accordion accordion-row-two" id="accordion-row-2">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="3">
+          <img src="drawing 1 04.jpg" data-fullsrc="drawing 1 04.jpg" alt="Living Spaces 04" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="4">
+          <img src="drawing 1 05.jpg" data-fullsrc="drawing 1 05.jpg" alt="Living Spaces 05" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="5">
+          <img src="drawing 1 06.jpg" data-fullsrc="drawing 1 06.jpg" alt="Living Spaces 06" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
       </div>
+
       <p class="mobile-hint">Tap a panel to explore. Tap another to switch.</p>
     </section>
 
@@ -179,4 +202,15 @@
 
     fsClose?.addEventListener("click", closeFsLightbox);
 
-    fsLightbox?.addEventListener("click",
+    fsLightbox?.addEventListener("click", (event) => {
+      if (event.target === fsLightbox) closeFsLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && fsLightbox?.classList.contains("is-open")) {
+        closeFsLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
