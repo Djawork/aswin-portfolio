@@ -26,10 +26,28 @@
     }
 
     .fullscreen-btn {
-      position: relative;
-      z-index: 3;
-      cursor: pointer;
-    }
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: auto;
+  top: auto;
+  z-index: 3;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 8px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+}
+
+.fullscreen-btn:hover {
+  opacity: 0.85;
+}
 
     .fs-lightbox {
       display: none;
