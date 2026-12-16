@@ -1,1 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Interior Design Collection — Aswin Biju">
+  <title>Dining — Aswin Biju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .panel {
+      position: relative;
+      overflow: hidden;
+    }
 
+    .panel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fullscreen-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: auto;
+      top: auto;
+      z-index: 3;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px 8px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+    }
+
+    .fullscreen-btn:hover {
+      opacity: 0.85;
+    }
+
+    .accordion-row-two,
+    .accordion-row-three {
+      margin-top: 24px;
+    }
+
+    .fs-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 5, 5, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .fs-lightbox.is-open {
+      display: flex;
+    }
+
+    .fs-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .fs-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 15, 15, 0.8);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <span style="font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #fff;">KERALA, INDIA</span>
+    <span class="top-note" style="font-size: 14px; letter-spacing: 2px;">DINING SPACE COLLECTION</span>
+    <a class="contact-link" href="mailto:artistaswin3@gmail.com" style="font-size: 12px; font-weight: 700;">LET'S TALK <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="intro"></section>
+
+    <section class="work-section" aria-label="Interior categories">
+      <div class="section-heading">
+        <span>DINING SPACES</span>
+      </div>
+
+      <!-- Row 1: Existing 3 Slides -->
+      <div class="accordion" id="accordion">
+        <article class="panel active" tabindex="0" role="button" aria-expanded="true" data-panel="0">
+          <img src="dining 1 01.jpg" data-fullsrc="dining 1 01.jpg" alt="Dining Spaces 01" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="1">
+          <img src="dining 1 02.jpg" data-fullsrc="dining 1 02.jpg" alt="Dining Spaces 02" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="2">
+          <img src="dining 1 03.jpg" data-fullsrc="dining 1 03.jpg" alt="Dining Spaces 03" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <!-- Row 2: Additional 3 Slides Below -->
+      <div class="accordion accordion-row-two" id="accordion-row-2">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="3">
+          <img src="dining 2 01.jpg" data-fullsrc="dining 2 01.jpg" alt="Dining Spaces 04" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="4">
+          <img src="dining 2 02.jpg" data-fullsrc="dining 2 02.jpg" alt="Dining Spaces 05" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="5">
+          <img src="dining 2 03.jpg" data-fullsrc="dining 2 03.jpg" alt="Dining Spaces 06" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <!-- Row 3: More 3 Slides Below Row 2 -->
+      <div class="accordion accordion-row-three" id="accordion-row-3">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="6">
+          <img src="dining 3 01.jpg" data-fullsrc="dining 3 01.jpg" alt="Dining Spaces 07" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="7">
+          <img src="dining 3 02.jpg" data-fullsrc="dining 3 02.jpg" alt="Dining Spaces 08" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="8">
+          <img src="dining 3 03.jpg" data-fullsrc="dining 3 03.jpg" alt="Dining Spaces 09" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <p class="mobile-hint">Tap a panel to explore. Tap another to switch.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO NAVIGATION</p><h2>Back to main<br><em>overview.</em></h2></div>
+      <div>
+        <p style="color: #999; font-size: 14px; line-height: 2; margin-bottom: 25px;">Return to the home portfolio to explore exterior designs, technical plans, and municipal permits.</p>
+        <a class="big-mail" href="index.html" style="font-size: 11px; padding: 0 0 8px;">BACK TO HOME <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span style="font-size: 15px;">© 2023 ASWIN</span>
+    <span style="font-size: 15px;">ARCHITECTURAL DRAFTING · 3D DESIGNING</span>
+    <a href="#home" style="font-size: 15px;">BACK TO TOP ↑</a>
+  </footer>
+
+  <!-- Full-Screen Image Viewer -->
+  <div id="fsLightbox" class="fs-lightbox" aria-hidden="true">
+    <button type="button" id="fsClose" class="fs-close" aria-label="Close full screen">✕</button>
+    <img id="fsImage" src="" alt="" class="fs-image">
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const fsLightbox = document.getElementById("fsLightbox");
+    const fsImage = document.getElementById("fsImage");
+    const fsClose = document.getElementById("fsClose");
+
+    document.querySelectorAll(".fullscreen-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const panel = btn.closest(".panel");
+        const img = panel?.querySelector(".panel-image");
+        if (!img) return;
+
+        fsImage.src = img.dataset.fullsrc || img.src;
+        fsImage.alt = img.alt || "Interior design full screen view";
+        fsLightbox.classList.add("is-open");
+        fsLightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeFsLightbox() {
+      fsLightbox.classList.remove("is-open");
+      fsLightbox.setAttribute("aria-hidden", "true");
+      fsImage.src = "";
+    }
+
+    fsClose?.addEventListener("click", closeFsLightbox);
+
+    fsLightbox?.addEventListener("click", (event) => {
+      if (event.target === fsLightbox) closeFsLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && fsLightbox?.classList.contains("is-open")) {
+        closeFsLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
