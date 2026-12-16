@@ -4,133 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Kitchen & Dining Collection — Aswin Biju">
-  <title>Kitchen & Dining — Aswin Biju</title>
+  <meta name="description" content="Interior Design Collection — Aswin Biju">
+  <title>Kitchen — Aswin Biju</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Clean Vertical Feed Styles -->
   <style>
-    .accordion {
-      display: flex !important;
-      flex-direction: column !important;
-      width: 100% !important;
-      height: auto !important;
-    }
-
     .panel {
-      position: relative !important;
-      width: 100% !important;
-      height: 100vh !important;
-      flex: none !important;
-      flex-basis: auto !important;
-      margin-bottom: 20px !important;
-      display: block !important;
-      background: transparent !important;
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Make background image wrappers and shades completely transparent */
-    .panel-image,
-    .panel-shade {
-      background: transparent !important;
-      background-image: none !important;
-      opacity: 0 !important;
-      display: none !important;
+    .panel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    /* Force the panel's internal wrappers and content boxes to be completely transparent */
-    .panel > div, 
-    .panel-content {
+    .fullscreen-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: auto;
+      top: auto;
+      z-index: 3;
       background: transparent !important;
       background-color: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       border: none !important;
       box-shadow: none !important;
+      padding: 6px 8px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
     }
 
-    /* Completely remove the background box for text content on ALL slides */
-    .panel-content {
-      position: absolute !important;
-      top: 25px !important;
-      left: 60px !important;
-      bottom: 25px !important;
-      right: auto !important;
-      transform: none !important;
-      text-align: left !important;
-      max-width: 720px !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      padding: 0 !important;
+    .fullscreen-btn:hover {
+      opacity: 0.85;
     }
 
-    /* INCREASED KICKER SIZE HERE */
-    .panel-kicker {
-      font-size: 2.2rem !important;
-      letter-spacing: 2px !important;
-      color: #888 !important;
-      text-transform: uppercase !important;
-      margin-bottom: 8px !important;
+    .accordion-row-two,
+    .accordion-row-three {
+      margin-top: 24px;
     }
 
-    .panel-content h2 {
-      font-size: 3.5rem !important;
-      line-height: 1.1 !important;
-      margin-bottom: 8px !important;
-      color: #fff !important;
+    .fs-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 5, 5, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
-    .slide-meta {
-      font-size: 0.95rem !important;
-      letter-spacing: 1.5px !important;
-      color: #aaa !important;
-      text-transform: uppercase !important;
-      margin-bottom: 12px !important;
-      display: block !important;
+    .fs-lightbox.is-open {
+      display: flex;
     }
 
-    /* CONTROL IMAGE SIZE HERE: Change max-width to make the image bigger or smaller */
-    .panel-content img {
-      width: 100% !important;
-      max-width: 3000px !important; 
-      height: auto !important;
-      border-radius: 8px !important;
-      display: block !important;
+    .fs-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
-    /* ADJUST PALETTE CONTAINER SPACING & HEIGHT */
-    .palette-container {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      align-self: stretch !important;
-      padding: 4px 0 !important;
-    }
-
-    /* ROW FOR CIRCLE + HEX CODE */
-    .palette-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 25px !important;
-    }
-
-    /* CONTROL PALETTE CIRCLE SIZE HERE */
-    .palette-circle {
-      width: 40px !important;
-      height: 40px !important;
-      border-radius: 50% !important;
-      border: 2px solid rgba(255,255,255,0.2) !important;
-      flex-shrink: 0 !important;
-    }
-
-    /* HEX CODE TEXT STYLING */
-    .palette-hex {
-      font-size: 20px !important;
-      letter-spacing: 1px !important;
-      color: #aaa !important;
-      font-family: inherit !important;
+    .fs-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 15, 15, 0.8);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -139,214 +95,89 @@
   <div class="ambient ambient-two"></div>
   <header class="topbar">
     <span style="font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #fff;">KERALA, INDIA</span>
-    <span class="top-note" style="font-size: 14px; letter-spacing: 2px;">KITCHEN & DINING COLLECTION</span>
+    <span class="top-note" style="font-size: 14px; letter-spacing: 2px;">KITCHEN COLLECTION</span>
     <a class="contact-link" href="mailto:artistaswin3@gmail.com" style="font-size: 12px; font-weight: 700;">LET'S TALK <span>↗</span></a>
   </header>
 
   <main id="home">
     <section class="intro"></section>
 
-    <section class="work-section" aria-label="Traditional design categories">
-      <div class="accordion" id="accordion">
-        
-        <!-- Slide 1 -->
-        <article class="panel" tabindex="0" role="button">
-          <div class="panel-image" style="background-image: url('1_Photo - 8.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="panel-shade"></div>
-          <div class="panel-content">
-            <p class="panel-kicker">01</p>
-            <h2>Traditional House</h2>
-            <span class="slide-meta">2023 | Kurishupara,Kerala</span>
-            
-            <div style="display: flex; align-items: stretch; gap: 120px; margin-top: 15px;">
-              <img src="1_Photo - 8.jpg" alt="Traditional House">
-              
-              <div class="palette-container">
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #83766d;"></div>
-                  <span class="palette-hex">#83766d</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #856e51;"></div>
-                  <span class="palette-hex">#856e51</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #0f0f0e;"></div>
-                  <span class="palette-hex">#0f0f0e</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #784c48;"></div>
-                  <span class="palette-hex">#784c48</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #573232;"></div>
-                  <span class="palette-hex">#573232</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 2 -->
-        <article class="panel" tabindex="0" role="button">
-          <div class="panel-image" style="background-image: url('courtyard.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="panel-shade"></div>
-          <div class="panel-content">
-            <p class="panel-kicker">02</p>
-            <h2>Tropical Courtyard</h2>
-            <span class="slide-meta">2023 | Kurishupara,Kerala</span>
-            
-            <div style="display: flex; align-items: stretch; gap: 120px; margin-top: 15px;">
-              <img src="1_Photo - 8.jpg" alt="Traditional House">
-              
-              <div class="palette-container">
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #83766d;"></div>
-                  <span class="palette-hex">#83766d</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #856e51;"></div>
-                  <span class="palette-hex">#856e51</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #0f0f0e;"></div>
-                  <span class="palette-hex">#0f0f0e</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #784c48;"></div>
-                  <span class="palette-hex">#784c48</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #573232;"></div>
-                  <span class="palette-hex">#573232</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 3 -->
-        <article class="panel" tabindex="0" role="button">
-          <div class="panel-image" style="background-image: url('roof.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="panel-shade"></div>
-          <div class="panel-content">
-            <p class="panel-kicker">03</p>
-            <h2>Sloped Tile Roofs</h2>
-            <span class="slide-meta">2023 | Kurishupara,Kerala</span>
-            
-            <div style="display: flex; align-items: stretch; gap: 120px; margin-top: 15px;">
-              <img src="1_Photo - 8.jpg" alt="Traditional House">
-              
-              <div class="palette-container">
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #83766d;"></div>
-                  <span class="palette-hex">#83766d</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #856e51;"></div>
-                  <span class="palette-hex">#856e51</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #0f0f0e;"></div>
-                  <span class="palette-hex">#0f0f0e</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #784c48;"></div>
-                  <span class="palette-hex">#784c48</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #573232;"></div>
-                  <span class="palette-hex">#573232</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 4 -->
-        <article class="panel" tabindex="0" role="button">
-          <div class="panel-image" style="background-image: url('verandah.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="panel-shade"></div>
-          <div class="panel-content">
-            <p class="panel-kicker">04</p>
-            <h2>Verandah & Jali Screens</h2>
-            <span class="slide-meta">2023 | Kurishupara,Kerala</span>
-            
-            <div style="display: flex; align-items: stretch; gap: 120px; margin-top: 15px;">
-              <img src="1_Photo - 8.jpg" alt="Traditional House">
-              
-              <div class="palette-container">
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #83766d;"></div>
-                  <span class="palette-hex">#83766d</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #856e51;"></div>
-                  <span class="palette-hex">#856e51</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #0f0f0e;"></div>
-                  <span class="palette-hex">#0f0f0e</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #784c48;"></div>
-                  <span class="palette-hex">#784c48</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #573232;"></div>
-                  <span class="palette-hex">#573232</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slide 5 -->
-        <article class="panel" tabindex="0" role="button">
-          <div class="panel-image" style="background-image: url('1_photo-8.jpg'); background-size: cover; background-position: center;"></div>
-          <div class="panel-shade"></div>
-          <div class="panel-content">
-            <p class="panel-kicker">05</p>
-            <h2>Traditional House</h2>
-            <span class="slide-meta">2023 | Kurishupara,Kerala</span>
-            
-            <div style="display: flex; align-items: stretch; gap: 120px; margin-top: 15px;">
-              <img src="1_Photo - 8.jpg" alt="Traditional House">
-              
-              <div class="palette-container">
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #83766d;"></div>
-                  <span class="palette-hex">#83766d</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #856e51;"></div>
-                  <span class="palette-hex">#856e51</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #0f0f0e;"></div>
-                  <span class="palette-hex">#0f0f0e</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #784c48;"></div>
-                  <span class="palette-hex">#784c48</span>
-                </div>
-                <div class="palette-row">
-                  <div class="palette-circle" style="background: #573232;"></div>
-                  <span class="palette-hex">#573232</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
+    <section class="work-section" aria-label="Interior categories">
+      <div class="section-heading">
+        <span>KITCHEN</span>
       </div>
+
+      <!-- Row 1: Existing 3 Slides -->
+      <div class="accordion" id="accordion">
+        <article class="panel active" tabindex="0" role="button" aria-expanded="true" data-panel="0">
+          <img src="kitchen 1 01.jpg" data-fullsrc="kitchen 1 01.jpg" alt="Kitchen 01" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="1">
+          <img src="kitchen 1 02.jpg" data-fullsrc="kitchen 1 02.jpg" alt="Kitchen 02" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="2">
+          <img src="kitchen 1 03.jpg" data-fullsrc="kitchen 1 03.jpg" alt="Kitchen 03" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <!-- Row 2: Additional 3 Slides Below -->
+      <div class="accordion accordion-row-two" id="accordion-row-2">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="3">
+          <img src="kitchen 2 01.jpg" data-fullsrc="kitchen 2 01.jpg" alt="Kitchen 04" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="4">
+          <img src="kitchen 2 02.jpg" data-fullsrc="kitchen 2 02.jpg" alt="Kitchen 05" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="5">
+          <img src="kitchen 2 03.jpg" data-fullsrc="kitchen 2 03.jpg" alt="Kitchen 06" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <!-- Row 3: More 3 Slides Below Row 2 -->
+      <div class="accordion accordion-row-three" id="accordion-row-3">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="6">
+          <img src="kitchen 3 01.jpg" data-fullsrc="kitchen 3 01.jpg" alt="Kitchen 07" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="7">
+          <img src="kitchen 3 02.jpg" data-fullsrc="kitchen 3 02.jpg" alt="Kitchen 08" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="8">
+          <img src="kitchen 3 03.jpg" data-fullsrc="kitchen 3 03.jpg" alt="Kitchen 09" class="panel-image">
+          <div class="panel-shade"></div>
+          <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
+        </article>
+      </div>
+
+      <p class="mobile-hint">Tap a panel to explore. Tap another to switch.</p>
     </section>
 
     <section class="about" id="about">
-      <div><p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO NAVIGATION</p><h2>Back to exterior<br><em>overview.</em></h2></div>
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> PORTFOLIO NAVIGATION</p><h2>Back to main<br><em>overview.</em></h2></div>
       <div>
-        <p style="color: #999; font-size: 14px; line-height: 2; margin-bottom: 25px;">Return to the exterior design collection to explore modern and resort styles.</p>
-        <a class="big-mail" href="exterior.html" style="font-size: 11px; padding: 0 0 8px;">BACK TO EXTERIOR <span>↗</span></a>
+        <p style="color: #999; font-size: 14px; line-height: 2; margin-bottom: 25px;">Return to the home portfolio to explore exterior designs, technical plans, and municipal permits.</p>
+        <a class="big-mail" href="index.html" style="font-size: 11px; padding: 0 0 8px;">BACK TO HOME <span>↗</span></a>
       </div>
     </section>
   </main>
@@ -356,5 +187,52 @@
     <span style="font-size: 15px;">ARCHITECTURAL DRAFTING · 3D DESIGNING</span>
     <a href="#home" style="font-size: 15px;">BACK TO TOP ↑</a>
   </footer>
+
+  <!-- Full-Screen Image Viewer -->
+  <div id="fsLightbox" class="fs-lightbox" aria-hidden="true">
+    <button type="button" id="fsClose" class="fs-close" aria-label="Close full screen">✕</button>
+    <img id="fsImage" src="" alt="" class="fs-image">
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const fsLightbox = document.getElementById("fsLightbox");
+    const fsImage = document.getElementById("fsImage");
+    const fsClose = document.getElementById("fsClose");
+
+    document.querySelectorAll(".fullscreen-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const panel = btn.closest(".panel");
+        const img = panel?.querySelector(".panel-image");
+        if (!img) return;
+
+        fsImage.src = img.dataset.fullsrc || img.src;
+        fsImage.alt = img.alt || "Interior design full screen view";
+        fsLightbox.classList.add("is-open");
+        fsLightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeFsLightbox() {
+      fsLightbox.classList.remove("is-open");
+      fsLightbox.setAttribute("aria-hidden", "true");
+      fsImage.src = "";
+    }
+
+    fsClose?.addEventListener("click", closeFsLightbox);
+
+    fsLightbox?.addEventListener("click", (event) => {
+      if (event.target === fsLightbox) closeFsLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && fsLightbox?.classList.contains("is-open")) {
+        closeFsLightbox();
+      }
+    });
+  </script>
 </body>
 </html>
