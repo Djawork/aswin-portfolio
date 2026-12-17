@@ -49,9 +49,18 @@
       opacity: 0.85;
     }
 
-    .accordion-row-two,
-    .accordion-row-three {
-      margin-top: 24px;
+    /* Row Titles */
+    .row-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 42px 0 14px;
+    }
+
+    .row-title.first-row {
+      margin-top: 12px;
     }
 
     .fs-lightbox {
@@ -107,7 +116,8 @@
         <span>COTTAGES</span>
       </div>
 
-      <!-- Row 1: Existing 3 Slides -->
+      <!-- Row 1 -->
+      <h3 class="row-title first-row">Cottage 01 — Title Here</h3>
       <div class="accordion" id="accordion">
         <article class="panel active" tabindex="0" role="button" aria-expanded="true" data-panel="0">
           <img src="cottage 1 01.jpg" data-fullsrc="cottage 1 01.jpg" alt="cottage 01" class="panel-image">
@@ -128,8 +138,9 @@
         </article>
       </div>
 
-      <!-- Row 2: Additional 3 Slides Below -->
-      <div class="accordion accordion-row-two" id="accordion-row-2">
+      <!-- Row 2 -->
+      <h3 class="row-title">Cottage 02 — Title Here</h3>
+      <div class="accordion" id="accordion-row-2">
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="3">
           <img src="cottage 2 01.jpg" data-fullsrc="cottage 2 01.jpg" alt="cottage 04" class="panel-image">
           <div class="panel-shade"></div>
@@ -149,8 +160,9 @@
         </article>
       </div>
 
-      <!-- Row 3: More 3 Slides Below Row 2 -->
-      <div class="accordion accordion-row-three" id="accordion-row-3">
+      <!-- Row 3 -->
+      <h3 class="row-title">Cottage 03 — Title Here</h3>
+      <div class="accordion" id="accordion-row-3">
         <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="6">
           <img src="cottage 3 01.jpg" data-fullsrc="cottage 3 01.jpg" alt="cottage 07" class="panel-image">
           <div class="panel-shade"></div>
@@ -169,49 +181,50 @@
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
       </div>
-      
-      <!-- Row 4: Below Row 3 -->
-      <div class="accordion accordion-row-three" id="accordion-row-3">
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="6">
+
+      <!-- Row 4 -->
+      <h3 class="row-title">Cottage 04 — Title Here</h3>
+      <div class="accordion" id="accordion-row-4">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="9">
           <img src="cottage 4 01.jpg" data-fullsrc="cottage 4 01.jpg" alt="cottage 10" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="7">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="10">
           <img src="cottage 4 02.jpg" data-fullsrc="cottage 4 02.jpg" alt="cottage 11" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="8">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="11">
           <img src="cottage 4 03.jpg" data-fullsrc="cottage 4 03.jpg" alt="cottage 12" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
       </div>
 
-      <!-- Row 5: Below Row 4 -->
-      <div class="accordion accordion-row-three" id="accordion-row-3">
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="6">
+      <!-- Row 5 -->
+      <h3 class="row-title">Cottage 05 — Title Here</h3>
+      <div class="accordion" id="accordion-row-5">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="12">
           <img src="cottage 5 01.jpg" data-fullsrc="cottage 5 01.jpg" alt="cottage 13" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="7">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="13">
           <img src="cottage 5 02.jpg" data-fullsrc="cottage 5 02.jpg" alt="cottage 14" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
 
-        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="8">
+        <article class="panel" tabindex="0" role="button" aria-expanded="false" data-panel="14">
           <img src="cottage 5 03.jpg" data-fullsrc="cottage 5 03.jpg" alt="cottage 15" class="panel-image">
           <div class="panel-shade"></div>
           <button type="button" class="panel-cta fullscreen-btn">Full Screen <span>↗</span></button>
         </article>
       </div>
-
 
       <p class="mobile-hint">Tap a panel to explore. Tap another to switch.</p>
     </section>
